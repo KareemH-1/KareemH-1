@@ -2,7 +2,11 @@
 """Language split by real bytes at HEAD, across his repos (deduped by repo content)."""
 import json, os, collections, time
 
-AUDIT = "/workspace/audit"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == "tools" else HERE
+AUDIT = os.environ.get("PROFILE_AUDIT", "/tmp/repos")
+OUTDIR = os.path.join(ROOT, "data")
+os.makedirs(OUTDIR, exist_ok=True)
 SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "env", "dist", "build",
              "__pycache__", ".next", "target", "bin", "obj", "vendor", "coverage",
              ".idea", ".vs", "site-packages", "packages", "assets", "images",
@@ -62,7 +66,7 @@ data = dict(language_bytes=dict(lang_bytes.most_common()),
             language_files=dict(lang_files.most_common()),
             total_bytes=sum(lang_bytes.values()),
             repos=per_repo)
-json.dump(data, open("/workspace/kareem-readme/data/langs.json", "w"), indent=1)
+json.dump(data, open(os.path.join(OUTDIR, "langs.json"), "w"), indent=1)
 print("total bytes", data["total_bytes"])
 for k, v in data["language_bytes"].items():
     print("%-12s %9d  %5.1f%%" % (k, v, 100.0 * v / data["total_bytes"]))

@@ -4,7 +4,11 @@ import json, os, subprocess, collections, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-AUDIT = "/workspace/audit"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == "tools" else HERE
+AUDIT = os.environ.get("PROFILE_AUDIT", "/tmp/repos")
+OUTDIR = os.path.join(ROOT, "data")
+os.makedirs(OUTDIR, exist_ok=True)
 EMAIL = "kareem99710@gmail.com"
 CAIRO = ZoneInfo("Africa/Cairo")
 
@@ -46,5 +50,5 @@ data = dict(commits_by_month=dict(sorted(months.items())),
             first_commit=all_dates[0] if all_dates else None,
             last_commit=all_dates[-1] if all_dates else None)
 os.makedirs("/workspace/kareem-readme/data", exist_ok=True)
-json.dump(data, open("/workspace/kareem-readme/data/commits.json", "w"), indent=1)
+json.dump(data, open(os.path.join(OUTDIR, "commits.json"), "w"), indent=1)
 print(json.dumps({k: v for k, v in data.items() if k != "repos"}, indent=1))

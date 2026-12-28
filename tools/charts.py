@@ -11,12 +11,14 @@ import json
 import os
 
 from build3 import THEMES as C
+from minify import minify
 from build4 import ROLE_C
 from gen_hero import Typer, sans, mono
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
-OUT = os.path.join(HERE, "assets")
+ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == "tools" else HERE
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(ROOT, "assets")
 
 PLATE_D = dict(W=1040, m=44, cap_s=11, note_s=10, lab_s=10, tiny_s=9, val_s=10)
 PLATE_M = dict(W=380, m=22, cap_s=9, note_s=8, lab_s=8, tiny_s=7, val_s=8)
@@ -189,5 +191,5 @@ if __name__ == "__main__":
         for layout in ("desktop", "mobile"):
             for anim in (True, False):
                 name = "data-%s-%s%s.svg" % (theme, layout, "" if anim else "-static")
-                open(os.path.join(OUT, name), "w", encoding="utf-8").write(plate(theme, layout, anim))
+                open(os.path.join(OUT, name), "w", encoding="utf-8").write(minify(plate(theme, layout, anim)))
                 print(name)

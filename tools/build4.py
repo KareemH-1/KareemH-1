@@ -7,12 +7,14 @@ does not run in an SVG loaded through an <img> tag. Base attributes describe
 the finished frame, so a renderer with CSS off still shows a complete drawing.
 """
 import os
+from minify import minify
 import re
 import build3
 from gen_hero import Typer, sans, mono
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "assets")
+ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == "tools" else HERE
+OUT = os.path.join(ROOT, "assets")
 C = build3.THEMES
 
 PHRASES = ["Backend engineering", "Software engineering", "Data engineering",
@@ -322,5 +324,5 @@ if __name__ == "__main__":
                 for anim in (True, False):
                     name = "%s-%s-%s%s.svg" % (kind, theme, layout, "" if anim else "-static")
                     open(os.path.join(OUT, name), "w", encoding="utf-8").write(
-                        fn(theme, layout, anim))
+                        minify(fn(theme, layout, anim)))
                     print(name)

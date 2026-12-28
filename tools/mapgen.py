@@ -12,10 +12,13 @@ technology row wraps to more than one line and the ones below it move down.
 import os
 
 from build3 import THEMES as C
+from minify import minify
 from build4 import MAP_DESK, MAP_MOB, ROLE_C
 from gen_hero import Typer, sans
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == "tools" else HERE
+OUT = os.path.join(ROOT, "assets")
 CYCLE = 9.0  # seconds for one request to fall through every layer
 
 # label, technologies, role phrase (desktop only)
@@ -88,18 +91,13 @@ def map_css(span, animated):
  90%%{opacity:1}97%%{transform:translateY(%dpx);opacity:0}100%%{opacity:0}}
 @keyframes flowh{0%%{transform:translateY(0);opacity:0}3%%{opacity:.18}
  90%%{opacity:.18}97%%{transform:translateY(%dpx);opacity:0}100%%{opacity:0}}
-@keyframes act{0%%,100%%{opacity:0}3%%{opacity:1}9%%{opacity:1}19%%{opacity:0}}
-@keyframes hair{0%%,100%%{opacity:0}3%%{opacity:1}9%%{opacity:1}19%%{opacity:0}}
-@keyframes mk{0%%,100%%{transform:scale(1);opacity:.4}
- 3%%{transform:scale(1.8);opacity:1}9%%{transform:scale(1.4);opacity:1}19%%{opacity:.4}}
+@keyframes rowfx{0%%,100%%{opacity:0}3%%{opacity:1}9%%{opacity:1}19%%{opacity:0}}
 .rise{animation:rise .85s cubic-bezier(.22,.68,.16,1) both}
 .flow{animation:flow %.1fs linear infinite}
 .flowh{animation:flowh %.1fs linear infinite}
-.act{animation:act %.1fs linear infinite}
-.hair{animation:hair %.1fs linear infinite}
-.mk{transform-box:fill-box;transform-origin:center;animation:mk %.1fs linear infinite}
-@media (prefers-reduced-motion: reduce){.rise,.flow,.flowh,.act,.hair,.mk{animation:none}}
-""" % (span, span, CYCLE, CYCLE, CYCLE, CYCLE, CYCLE)
+.rowfx{animation:rowfx %.1fs linear infinite;animation-fill-mode:both}
+@media (prefers-reduced-motion: reduce){.rise,.flow,.flowh,.rowfx{animation:none}}
+""" % (span, span, CYCLE, CYCLE, CYCLE)
 
 
 def map_svg(theme, layout, animated):
@@ -116,50 +114,57 @@ def map_svg(theme, layout, animated):
 
     for i, r in enumerate(rows):
         y = r["y"]
-        anim = ' style="animation-delay:%.2fs"' % (delays[i] * CYCLE) if animated else ""
+        d = delays[i] * CYCLE
+        anim = ' style="animation-delay:%.2fs"' % d if animated else ""
         hair = y - (18 if layout == "desktop" else 16)
-        band_h = r["h"] - (14 if layout == "desktop" else 12)
 
+        # the row's own light: band, hairline and marker as one group, one animation
         if animated:
-            bands.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s" '
-                         'fill-opacity=".085" opacity="0" class="act"%s/>'
-                         % (g["label_x"] - 10, y - (16 if layout == "desktop" else 15),
-                            W - m - g["label_x"] + 12, band_h, c["accent"], anim))
-            bands.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="1" '
-                         'opacity="0" class="hair"%s/>'
-                         % (g["label_x"] - 10, hair, W - m, hair, c["accent"], anim))
+            bands.append('<g class="rowfx"%s>'
+                         '<rect x="%d" y="%d" width="%d" height="%d" fill="%s" fill-opacity=".085"/>'
+                         '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="1"/>'
+                         '<rect x="%d" y="%d" width="7" height="7" fill="%s"/>'
+                         '</g>'
+                         % (anim, g["label_x"] - 10, y - (16 if layout == "desktop" else 15),
+                            W - m - g["label_x"] + 12, r["h"] - (14 if layout == "desktop" else 12),
+                            c["accent"], g["label_x"] - 10, hair, W - m, hair, c["accent"],
+                            g["bus"] - 3, y + 1, c["accent"]))
 
+        # static structure: hairline, connector and the resting marker
         out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="1"/>'
                    % (g["label_x"], hair, W - m, hair, c["line"]))
         out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="1.2"/>'
                    % (g["bus"], y + 4, g["label_x"] - 8, y + 4, c["line"]))
-        mk = ' class="mk" opacity=".4"%s' % anim if animated else ""
+        rest = ' opacity=".4"' if animated else ""
         out.append('<rect x="%d" y="%d" width="7" height="7" fill="%s"%s/>'
-                   % (g["bus"] - 3, y + 1, c["accent"], mk))
+                   % (g["bus"] - 3, y + 1, c["accent"], rest))
 
+        # all of the row's type rises together: one animation for the row, not one per letter
         lab = Typer(sans(600, 32), g["lab_s"], 0)
         lk, _ = lab.draw(r["name"], g["label_x"], y + (10 if layout == "desktop" else 8),
-                         cls="rise", stagger=0.004 if animated else 0, delay=0)
+                         cls="ltr", stagger=0)
         defs.append(lab.defs_block())
-        out.append('<g fill="%s">%s</g>' % (c["muted"], lk))
 
         tt = Typer(sans(400, 32), g["tech_s"], 0)
         tech_y = y + (10 if layout == "desktop" else 30)
         parts = []
         for n, line in enumerate(r["lines"]):
-            tk, _ = tt.draw(line, g["tech_x"], tech_y + n * g["line"], cls="rise",
-                            stagger=0.004 if animated else 0, delay=0.08 if animated else 0)
+            tk, _ = tt.draw(line, g["tech_x"], tech_y + n * g["line"], cls="ltr", stagger=0)
             parts.append(tk)
         defs.append(tt.defs_block())
-        out.append('<g fill="%s">%s</g>' % (c["text"], "".join(parts)))
 
+        role_g = ""
         if layout == "desktop" and r["role"]:
             rt = Typer(sans(400, 32), g["role_s"], 0)
             rw = rt.width(r["role"])
-            rk, _ = rt.draw(r["role"], int(W - m - rw), y + 10, cls="rise",
-                            stagger=0.003 if animated else 0, delay=0.16 if animated else 0)
+            rk, _ = rt.draw(r["role"], int(W - m - rw), y + 10, cls="ltr", stagger=0)
             defs.append(rt.defs_block())
-            out.append('<g fill="%s">%s</g>' % (ROLE_C[theme], rk))
+            role_g = '<g fill="%s">%s</g>' % (ROLE_C[theme], rk)
+
+        # the row's type rises on load, one animation for the row, staggered row to row
+        rise = ' style="animation-delay:%.2fs"' % (i * 0.06) if animated else ""
+        out.append('<g class="rise"%s><g fill="%s">%s</g><g fill="%s">%s</g>%s</g>'
+                   % (rise, c["muted"], lk, c["text"], "".join(parts), role_g))
 
     bus = ['<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="1.2"/>'
            % (g["bus"], bus_top, g["bus"], bus_bot, c["line"])]
@@ -197,5 +202,5 @@ if __name__ == "__main__":
             for anim in (True, False):
                 name = "map-%s-%s%s.svg" % (theme, layout, "" if anim else "-static")
                 open(os.path.join(OUT, name), "w", encoding="utf-8").write(
-                    map_svg(theme, layout, anim))
+                    minify(map_svg(theme, layout, anim)))
                 print(name)

@@ -27,8 +27,8 @@ I design and build the server side: the request path, the auth in front of it, a
 - **SQLAlchemy**, **Alembic**, **pyodbc**
 - **JWT** with **python-jose**, **passlib**, **bcryptjs**, **jsonwebtoken**
 - **Node.js**, **Express**, **PHP**, **PHPMailer**
-- **SQL Server**, **MySQL**, **SQLite**, **Redis**, **MongoDB**
-- **Docker**, **docker-compose**, **Appwrite**
+- **SQL Server**, **MySQL**, **SQLite**, **Redis**, **MongoDB**, **Azure SQL**
+- **Docker**, **docker-compose**, **Appwrite** , **Azure Event Hubs**, **Azure VMs**, **Azure App Service**
 
 </details>
 
@@ -56,6 +56,9 @@ Software engineering is the part around the code: what gets written before it, h
 - **Git**, **GitHub**: branches, pull requests, review
 - **Docker**, **Docker Compose**
 - **Visual Studio**, **VS Code**, **Jupyter**
+-- **Linux**, **Unity**
+-- **Python**, **JavaScript**, **TypeScript**, **PHP**, **SQL**, **C#** , **C++**
+-- **React**, **Tailwind CSS**, **Vite**, **shadcn**, **Radix UI** , **HTML**, **CSS**, **JavaScript**, **TypeScript**, **jQuery** 
 - **pytest**, **unittest**, **OpenAPI**, **Swagger**
 - **C#** **WinForms**, **Electron**
 - **Unity**, **C#**, **ShaderLab**
@@ -68,7 +71,7 @@ Software engineering is the part around the code: what gets written before it, h
 <details>
 <summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>Data engineering</b><br><sub>ingestion to schema</sub><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-Ingestion, cleaning, and the schema that comes out of it. **Playwright**, **BeautifulSoup** and **requests** scrapers feeding an ETL that loads into a modelled schema; **pandas** and **numpy** for the analysis on top; **SQL Server**, **SQLite** and **MySQL** underneath. Event streams and scheduled jobs run through **Kafka**, **Spark** and **Airflow**.
+Ingestion, cleaning, and the schema that comes out of it. **Playwright**, **BeautifulSoup** and **requests** scrapers feeding an ETL that loads into a modelled schema; **pandas** and **numpy** for the analysis on top; **SQL Server**, **SQLite** and **MySQL** underneath. Event streams and scheduled jobs run through **Kafka**, **Spark** and **Airflow**, and deployment on **Azure**. The schema is written by hand, and the ETL is wired into **SQLAlchemy** models.
 
 <details>
 <summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>The stack</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
@@ -77,6 +80,7 @@ Ingestion, cleaning, and the schema that comes out of it. **Playwright**, **Beau
 - **Playwright**, **BeautifulSoup**, **requests**
 - **Kafka** producer and consumer, **Spark**, **Airflow**
 - **SQL Server**, **SQLite**, **MySQL**, **pyodbc**
+- **Azure SQL**, **Azure Blob Storage**, **Azure Table Storage**
 - **SQL** schema design, **ETL** into **SQLAlchemy** models
 - **Jupyter**, **Streamlit**, **Dash**, **Plotly**, **matplotlib**, **seaborn**
 - **Google Sheets API** through **google-api-python-client** and **google-auth-oauthlib**
@@ -101,7 +105,7 @@ Interfaces over the APIs above, and the motion that makes the data readable. **R
 - **i18next**, **jsPDF**, **SheetJS**, **qrcode.react**, **html2canvas**
 - **Electron**, **electron-store**, **electron-builder**
 - **HTML**, **CSS**, **JavaScript**, **jQuery**, **Canvas**
-- **Vercel**, **Netlify**, **GitHub Pages**
+- **Vercel**, **Netlify**, **GitHub Pages**, **Azure App Service**
 
 </details>
 
@@ -127,7 +131,7 @@ Models trained, then wired into a running system rather than left in a notebook.
 <details>
 <summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>Full stack Development</b><br><sub>end to end</sub><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-The whole system rather than one layer: schema, service, client, deploy. **FastAPI** behind **React**; **PHP MVC** behind **React**; **Express** with **SQLite** and **JWT**; serverless endpoints over **MongoDB**; **Google OAuth** against **Drive** and **Sheets**. Containers for the services, and the client on **Vercel**, **Netlify** or **GitHub Pages**.
+The whole system rather than one layer: schema, service, client, deploy. **FastAPI** behind **React**; **PHP MVC** behind **React**; **Express** with **SQLite** and **JWT**; serverless endpoints over **MongoDB**; **Google OAuth** against **Drive** and **Sheets**. Containers for the services, and the client on **Azure**, **Vercel**, **Netlify** or **GitHub Pages**.
 
 <details>
 <summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>The stack</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
@@ -136,7 +140,7 @@ The whole system rather than one layer: schema, service, client, deploy. **FastA
 - **PHP MVC** with **React**
 - **Express** with **SQLite** and **JWT**
 - **SQL Server**, **MySQL**, **MongoDB**, **Redis**
-- **Docker Compose**, **Vercel** serverless, **Netlify**, **GitHub Pages**
+- **Docker Compose**, **Azure**, **Azure App Service**, **Azure VMs**, **Azure Blob Storage**, **Azure Table Storage**, **Vercel** serverless, **Netlify**, **GitHub Pages**
 - **Google OAuth**, **Drive** and **Sheets** APIs
 
 </details>
