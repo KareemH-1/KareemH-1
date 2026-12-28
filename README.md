@@ -1,142 +1,181 @@
-<div align="center">
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-mobile-static.svg">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/hero-light-mobile-static.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="assets/hero-light-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-desktop-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-light-desktop-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark-desktop.svg">
+  <img src="assets/hero-light-desktop.svg" alt="Kareem Ahmed, computer science student in Cairo. Data pipelines, backend systems and AI/ML models." width="100%">
+</picture>
 
-# Hi, I'm Kareem Ahmed
+I'm Kareem. I study computer science at MSA University with specialty in Software Engineering, in my third year of a four-year degree. I build data pipelines, backend systems, and AI/ML models.
 
-### Computer Science Student | Full-Stack Developer | Data Engineer
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kareem-ahmed-h/)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kareem99710@gmail.com)
-[![Codeforces](https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white)](https://codeforces.com/profile/kareemh)
-[![Portfolio](https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=google-chrome&logoColor=white)](https://kareem-a-hassan.tech/)
+The part I care about is the part where a system has to hold up. Before the code, I care what the pieces are: where the boundary between two services sits, what the schema enforces, what happens to a request when a queue backs up. My focus is on architecture, and the code is the way I show it.
 
-![Profile Views](https://komarev.com/ghpvc/?username=KareemH-1&label=Profile%20views&color=0e75b6&style=flat)
+I have built systems that scrape, clean and store data; that serve it through an API; and that present it in a web interface. I have trained models for image classification, forecasting and reinforcement learning, and wired them into a running system rather than leaving them in a notebook.
 
-</div>
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>Backend engineering</b><br><sub>the request path</sub><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
----
+I design and build the server side: the request path, the auth in front of it, and the database underneath. **FastAPI** with routers, **pydantic** schemas and **SQLAlchemy** models; **JWT** auth with endpoints scoped by role; **Express** over **SQLite**; **PHP** over **MySQL**. The schema is written by hand, and the services are wired together with **docker-compose**.
 
-## <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="25" /> About Me
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>The stack</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-```typescript
-const kareem = {
-    location: "Egypt",
-    education: "Computer Science Student",
-    focus: ["Full-Stack Development", "Data Engineering", "Problem Solving"],
-    currentlyLearning: ["Advanced Data Structures", "Backend", "Advanced Frontend" , "Data Engineering"],
-    workingOn: "Building scalable web applications and data pipelines",
-    interestedIn: ["Web Development" , "Data Engineering/Data Science" , "Game Development" , "Problem Solving"]
-};
-```
+- **Python**, **FastAPI**, **uvicorn**, **pydantic**, **pydantic-settings**
+- **SQLAlchemy**, **Alembic**, **pyodbc**
+- **JWT** with **python-jose**, **passlib**, **bcryptjs**, **jsonwebtoken**
+- **Node.js**, **Express**, **PHP**, **PHPMailer**
+- **SQL Server**, **MySQL**, **SQLite**, **Redis**, **MongoDB**
+- **Docker**, **docker-compose**, **Appwrite**
 
-- <img src="https://img.icons8.com/fluency/20/000000/target.png"/> Strong problem-solving foundation with **C++**
-- <img src="https://img.icons8.com/fluency/20/000000/laptop.png"/> Backend-focused full-stack development
-- <img src="https://img.icons8.com/fluency/20/000000/bar-chart.png"/> Data processing, analysis, and optimization
-- <img src="https://img.icons8.com/fluency/20/000000/rocket.png"/> Passionate about clean architecture and efficient systems
-- <img src="https://img.icons8.com/fluency/20/000000/book.png"/> Always learning and exploring new technologies
+</details>
 
----
+</details>
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>Software engineering</b><br><sub>process, documents, testing</sub><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-## <img src="https://img.icons8.com/fluency/25/000000/hammer.png"/> Tech Stack
+Software engineering is the part around the code: what gets written before it, how it is checked, and how it is handed over. I have taken a team build through a full semester and written the documents that go with it.
 
-<div align="center">
+**Requirements to delivery.** A business case, a WBS dictionary, a Gantt schedule with hours against every task, a risk register kept live, milestone and weekly reports, lessons learned and a final report, with the system diagrams that belong to them.
 
-### Frontend Development
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+**Documentation.** An SRS and design documents, UML and ER diagrams, an API documented through **OpenAPI** and served as **Swagger**, READMEs that say how to run the thing, test plans, and line-by-line walkthroughs of the compression and decompression code.
 
-### Backend Development
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express&logoColor=white)
+**Testing and quality.** Unit tests with **pytest** and **unittest** across auth, registration, scheduling and recognition, integration tests that call a running API, API tests using **Postman** and manual QA passes over the interface before a hand-over.
 
-### Databases
-![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
+**The code itself.** Developed many applications accross desktop, web and game platforms, with a focus on the backend. **C#** for desktop and game development; **Python** for data engineering and AI/ML; **JavaScript** and **TypeScript** for web front ends; **PHP** for server-side web; and **SQL** for the schema.
 
-### Data Engineering & Analysis
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c?style=for-the-badge&logo=python&logoColor=white)
+**Tools.** **Git** and **GitHub** for history, branches and review; **Docker** and **Compose** to make a stack reproducible; **Visual Studio** for the C#, C++projects and **VS Code** for the rest; **Jupyter** for the analysis work, **Unity** for the game development, **Linux** for the server.
 
-### Programming Languages
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white)
+**Platforms.** Desktop applications in **C# WinForms** and **Electron**; game development in **Unity** with **C#**, one project with custom **ShaderLab** shaders; and web front ends in **React**, which has its own block above.
 
-### Tools & Technologies
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Unity](https://img.shields.io/badge/Unity-100000?style=for-the-badge&logo=unity&logoColor=white)
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>The stack</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-</div>
+- **Git**, **GitHub**: branches, pull requests, review
+- **Docker**, **Docker Compose**
+- **Visual Studio**, **VS Code**, **Jupyter**
+- **pytest**, **unittest**, **OpenAPI**, **Swagger**
+- **C#** **WinForms**, **Electron**
+- **Unity**, **C#**, **ShaderLab**
 
----
+</details>
 
-## <img src="https://img.icons8.com/fluency/25/000000/statistics.png"/> GitHub Statistics
+</details>
 
-<div align="center">
-  
-<a href="https://github.com/KareemH-1">
-  <img height="180em" src="https://github-readme-stats-sigma-five.vercel.app/api?username=KareemH-1&show_icons=true&theme=algolia&include_all_commits=true&count_private=true"/>
-  <img height="180em" src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=KareemH-1&layout=compact&langs_count=8&theme=algolia"/>
-</a>
 
-</div>
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>Data engineering</b><br><sub>ingestion to schema</sub><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-<div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=KareemH-1&theme=algolia&hide_border=false" alt="GitHub Streak Stats"/>
-</div>
+Ingestion, cleaning, and the schema that comes out of it. **Playwright**, **BeautifulSoup** and **requests** scrapers feeding an ETL that loads into a modelled schema; **pandas** and **numpy** for the analysis on top; **SQL Server**, **SQLite** and **MySQL** underneath. Event streams and scheduled jobs run through **Kafka**, **Spark** and **Airflow**.
 
----
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>The stack</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-## <img src="https://img.icons8.com/fluency/25/000000/trophy.png"/> GitHub Trophies
+- **Python**, **pandas**, **numpy**, **pyarrow**
+- **Playwright**, **BeautifulSoup**, **requests**
+- **Kafka** producer and consumer, **Spark**, **Airflow**
+- **SQL Server**, **SQLite**, **MySQL**, **pyodbc**
+- **SQL** schema design, **ETL** into **SQLAlchemy** models
+- **Jupyter**, **Streamlit**, **Dash**, **Plotly**, **matplotlib**, **seaborn**
+- **Google Sheets API** through **google-api-python-client** and **google-auth-oauthlib**
 
-<div align="center">
-  <img
-    src="https://github-trophies.vercel.app/?username=KareemH-1&theme=algolia"
-    alt="GitHub Trophies"
-  />
-</div>
+</details>
 
----
+</details>
 
-## <img src="https://img.icons8.com/fluency/25/000000/briefcase.png"/> Portfolio
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>Web development</b><br><sub>the client side</sub><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-<div align="center">
+Interfaces over the APIs above, and the motion that makes the data readable. **React 19** with **Vite** and **Tailwind 4**; **Radix** and **shadcn** components; **React Router**, **TanStack Query**, **Axios** and **react-hook-form** with **Zod**; **Framer Motion**, **GSAP**, **Lenis** and **Three.js** for movement; **Chart.js** and **Recharts** for the charts; **Electron** when it has to be a desktop app. Under all of it, hand-written **HTML**, **CSS**, **JavaScript** and **jQuery**.
 
-### Check out my complete portfolio for detailed projects and case studies
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>The stack</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-[![Portfolio](https://img.shields.io/badge/View%20Portfolio-FF5722?style=for-the-badge&logo=google-chrome&logoColor=white&scale=1.5)](https://kareem-a-hassan.tech/)
+- **React**, **Vite**, **Tailwind CSS**, **TypeScript**
+- **React Router**, **TanStack Query**, **Axios**, **react-hook-form**, **Zod**
+- **shadcn**, **Radix UI**, **sonner**, **lucide-react**, **next-themes**, **styled-components**
+- **Framer Motion**, **GSAP**, **Lenis**, **Three.js**, **split-type**
+- **Chart.js**, **react-chartjs-2**, **Recharts**
+- **i18next**, **jsPDF**, **SheetJS**, **qrcode.react**, **html2canvas**
+- **Electron**, **electron-store**, **electron-builder**
+- **HTML**, **CSS**, **JavaScript**, **jQuery**, **Canvas**
+- **Vercel**, **Netlify**, **GitHub Pages**
 
-</div>
+</details>
 
----
+</details>
 
-## <img src="https://img.icons8.com/fluency/25/000000/handshake.png"/> Let's Connect
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>AI/ML Engineering</b><br><sub>models in the request path</sub><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-<div align="center">
+Models trained, then wired into a running system rather than left in a notebook. **PyTorch** for a reinforcement-learning agent and a forecasting model driving a live load-balancing simulation, with saved weights; **TensorFlow** and **Keras** transfer learning for image classification; **scikit-learn** for the classical models; **OpenCV**, **MediaPipe**, **InsightFace** and **ONNX Runtime** for real-time inference on a webcam feed.
 
-I'm always interested in collaborating on interesting projects or discussing tech!
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>The stack</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-[![LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kareem-ahmed-h/)
-[![Email](https://img.shields.io/badge/Send_an_Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kareem99710@gmail.com)
+- **PyTorch**, **TensorFlow**, **Keras**, **scikit-learn**
+- **OpenCV**, **MediaPipe**, **InsightFace**, **ONNX Runtime**
+- **numpy**, **pandas**
+- training loops, saved weights, inference inside a running service
 
-</div>
+</details>
 
----
+</details>
 
-<div align="center">
-  
-### *"Code is like humor. When you have to explain it, it's bad."* – Cory House
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>Full stack Development</b><br><sub>end to end</sub><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
 
-**From [Kareem Ahmed](https://github.com/KareemH-1)**
+The whole system rather than one layer: schema, service, client, deploy. **FastAPI** behind **React**; **PHP MVC** behind **React**; **Express** with **SQLite** and **JWT**; serverless endpoints over **MongoDB**; **Google OAuth** against **Drive** and **Sheets**. Containers for the services, and the client on **Vercel**, **Netlify** or **GitHub Pages**.
 
-</div>
+<details>
+<summary><img src="assets/chev.svg" align="right" width="11" height="11" alt=""> <b>The stack</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img src="assets/rule-light.svg" width="100%" height="1" alt=""></picture></summary>
+
+- **FastAPI** with **React**, end to end
+- **PHP MVC** with **React**
+- **Express** with **SQLite** and **JWT**
+- **SQL Server**, **MySQL**, **MongoDB**, **Redis**
+- **Docker Compose**, **Vercel** serverless, **Netlify**, **GitHub Pages**
+- **Google OAuth**, **Drive** and **Sheets** APIs
+
+</details>
+
+</details>
+
+## Now
+
+Building Data Engineering and AI/ML pipelines, and the backend systems that serve them. Currently working on a load balancing simulation with a reinforcement-learning agent, gru forcasting model for a new research project.
+
+## Architecture
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/map-dark-mobile-static.svg">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/map-light-mobile-static.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/map-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="assets/map-light-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/map-dark-desktop-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/map-light-desktop-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/map-dark-desktop.svg">
+  <img src="assets/map-light-desktop.svg" alt="Layered architecture: web and desktop applications sit above an API layer guarded by authentication; work that cannot finish inside a request goes to a queue and workers; a model sits in the request path; everything reads and writes through a data layer; and the languages and frameworks the whole thing is built from are listed underneath." width="100%">
+</picture>
+
+## Activity
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/data-dark-mobile-static.svg">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/data-light-mobile-static.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/data-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="assets/data-light-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/data-dark-desktop-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/data-light-desktop-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/data-dark-desktop.svg">
+  <img src="assets/data-light-desktop.svg" alt="Charts from his repositories: commits per month from 2025-01 to 2026-12, 1,312 in total; language split by bytes, largest JavaScript at 29.0%; commits by hour of day in Cairo, peaking at 22:00." width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KareemH-1/KareemH-1/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/KareemH-1/KareemH-1/output/snake.svg" alt="A snake crossing his contribution graph, eating the squares for the days he committed." width="100%">
+</picture>
+
+[kareem-a-hassan.tech](https://kareem-a-hassan.tech/) · [github.com/KareemH-1](https://github.com/KareemH-1) · [LinkedIn](https://www.linkedin.com/in/kareem-ahmed-h/)
